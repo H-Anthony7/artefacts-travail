@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur SikaBond AT-44 R</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e0d8;
+    --accent:#c8102e; --accent-soft:#fbe9ec; --ok:#2f6b3a;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#161614; --card:#1f1f1c; --ink:#f1efe9; --muted:#a3a198; --line:#34332e; --accent:#ff5a6e; --accent-soft:#3a1d22; --ok:#7fc48b; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 18px 48px}
+  h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;margin-bottom:16px}
+  .tabs button{flex:1;border:0;background:transparent;color:var(--muted);padding:9px 6px;border-radius:7px;font:inherit;font-size:.92rem;cursor:pointer}
+  .tabs button.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  label{display:block;font-size:.86rem;color:var(--muted);margin:12px 0 5px}
+  .row{display:flex;gap:10px}
+  .row>div{flex:1}
+  .field{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;background:var(--bg);overflow:hidden}
+  .field input,.field select{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 11px;min-width:0;outline:none}
+  .field span{padding:0 11px;color:var(--muted);font-size:.88rem;white-space:nowrap}
+  .field:focus-within{border-color:var(--accent)}
+  .hint{font-size:.8rem;color:var(--muted);margin-top:4px}
+  .panel{display:none}.panel.on{display:block}
+  .res-big{font-size:3.4rem;font-weight:700;line-height:1;color:var(--accent);margin:6px 0 2px}
+  .res-unit{font-size:1rem;color:var(--muted)}
+  .kv{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:.93rem}
+  .kv b{font-variant-numeric:tabular-nums}
+  .note{background:var(--accent-soft);border-radius:10px;padding:11px 13px;font-size:.84rem;margin-top:14px}
+  .tips{margin-top:18px;font-size:.86rem;color:var(--muted)}
+  .tips li{margin:4px 0}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Calculateur SikaBond® AT-44 R</h1>
+  <p class="sub">Combien de cartouches (300 ml) ou de poches (600 ml) il te faut, selon la longueur de cordon ou la surface à coller.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="tabs" role="tablist">
+        <button class="on" data-mode="lin">Mètres de cordon</button>
+        <button data-mode="surf">Surface</button>
+        <button data-mode="pan">Panneaux</button>
+      </div>
+
+      <div class="panel on" id="p-lin">
+        <label for="lin">Longueur totale de cordon</label>
+        <div class="field"><input id="lin" type="number" min="0" step="0.5" value="30"><span>m</span></div>
+        <div class="hint">Additionne tous les cordons (plinthes, profilés, joints…).</div>
+      </div>
+
+      <div class="panel" id="p-surf">
+        <label for="area">Surface à coller</label>
+        <div class="field"><input id="area" type="number" min="0" step="0.1" value="5"><span>m²</span></div>
+        <label for="sp1">Écartement entre les cordons</label>
+        <div class="field"><input id="sp1" type="number" min="3" step="1" value="20"><span>cm</span></div>
+        <div class="hint">Cordons verticaux parallèles. Plus c'est serré, plus ça consomme.</div>
+      </div>
+
+      <div class="panel" id="p-pan">
+        <div class="row">
+          <div><label for="pw">Largeur panneau</label>
+            <div class="field"><input id="pw" type="number" min="0" step="1" value="60"><span>cm</span></div></div>
+          <div><label for="ph">Hauteur panneau</label>
+            <div class="field"><input id="ph" type="number" min="0" step="1" value="120"><span>cm</span></div></div>
+        </div>
+        <div class="row">
+          <div><label for="pn">Nombre de panneaux</label>
+            <div class="field"><input id="pn" type="number" min="0" step="1" value="10"><span>pce</span></div></div>
+          <div><label for="sp2">Écartement cordons</label>
+            <div class="field"><input id="sp2" type="number" min="3" step="1" value="20"><span>cm</span></div></div>
+        </div>
+        <label for="edge">Cordon sur le pourtour ?</label>
+        <div class="field"><select id="edge">
+          <option value="0">Non, seulement cordons verticaux</option>
+          <option value="1">Oui, ajouter un cordon périphérique</option>
+        </select></div>
+      </div>
+
+      <div class="row">
+        <div><label for="d">Diamètre du cordon</label>
+          <div class="field"><input id="d" type="number" min="2" max="15" step="0.5" value="5"><span>mm</span></div>
+          <div class="hint">Sika recommande ~5 mm.</div></div>
+        <div><label for="waste">Marge de perte</label>
+          <div class="field"><input id="waste" type="number" min="0" max="100" step="1" value="10"><span>%</span></div>
+          <div class="hint">Reste dans la cartouche, retouches.</div></div>
+      </div>
+
+      <label for="pack">Conditionnement</label>
+      <div class="field"><select id="pack">
+        <option value="300">Cartouche 300 ml (carton de 12)</option>
+        <option value="600">Poche 600 ml (carton de 20)</option>
+      </select></div>
+    </div>
+
+    <div class="card">
+      <div class="res-unit" id="r-label">Il te faut</div>
+      <div class="res-big" id="r-n">–</div>
+      <div class="res-unit" id="r-what">cartouches</div>
+      <div style="height:14px"></div>
+      <div class="kv"><span>Longueur de cordon</span><b id="r-m">–</b></div>
+      <div class="kv"><span>Consommation par mètre</span><b id="r-mlm">–</b></div>
+      <div class="kv"><span>Volume de colle (avec marge)</span><b id="r-vol">–</b></div>
+      <div class="kv"><span>Rendement par unité</span><b id="r-yield">–</b></div>
+      <div class="kv"><span>Cartons complets</span><b id="r-box">–</b></div>
+      <div class="note" id="r-note">Base fiche technique Sika : buse 5 mm → env. 15 m par cartouche de 300 ml (~20 ml/m).</div>
+    </div>
+  </div>
+
+  <ul class="tips">
+    <li>Le calcul suppose un cordon rond : volume = π × (d/2)² par mètre. Un cordon de 8 mm consomme ~2,5× plus qu'un de 5 mm.</li>
+    <li>Ne pas encoller toute la surface : la colle a besoin de l'humidité de l'air pour durcir (épaisseur max. 3 mm).</li>
+    <li>Ne convient pas sur PE, PP, Téflon, bitume, EPDM. Vérifie toujours la <a href="https://che.sika.com/content/dam/dms/ch01/p/sikabond_at-44_r.pdf">fiche technique officielle</a>.</li>
+  </ul>
+</div>
+
+<script>
+(function(){
+  let mode = 'lin';
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  const fmt = (v, dec=1) => v.toLocaleString('fr-CH', {maximumFractionDigits:dec, minimumFractionDigits:0});
+
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + mode));
+    calc();
+  }));
+  document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+
+  function lengthM(){
+    if (mode === 'lin') return num('lin');
+    if (mode === 'surf') {
+      const s = num('sp1') / 100; if (!s) return 0;
+      return num('area') / s;
+    }
+    const w = num('pw')/100, h = num('ph')/100, n = num('pn'), s = num('sp2')/100;
+    if (!w || !h || !n || !s) return 0;
+    const beads = Math.max(1, Math.floor(w / s) + 1);   // cordons verticaux sur la largeur
+    let per = beads * h;
+    if ($('edge').value === '1') per += 2 * (w + h);
+    return per * n;
+  }
+
+  function calc(){
+    const d = num('d');
+    const mlPerM = Math.PI * Math.pow(d/2, 2);            // mm² = ml/m
+    const L = lengthM();
+    const waste = Math.max(0, parseFloat($('waste').value) || 0) / 100;
+    const vol = L * mlPerM * (1 + waste);
+    const pack = parseInt($('pack').value, 10);
+    const perBox = pack === 300 ? 12 : 20;
+    const n = vol > 0 ? Math.ceil(vol / pack) : 0;
+    const unit = pack === 300 ? 'cartouche' : 'poche';
+
+    $('r-n').textContent = n;
+    $('r-what').textContent = unit + (n > 1 ? 's' : '') + ' de ' + pack + ' ml';
+    $('r-m').textContent = fmt(L) + ' m';
+    $('r-mlm').textContent = fmt(mlPerM) + ' ml/m';
+    $('r-vol').textContent = vol >= 1000 ? fmt(vol/1000, 2) + ' l' : fmt(vol, 0) + ' ml';
+    $('r-yield').textContent = mlPerM ? '≈ ' + fmt(pack / mlPerM) + ' m / ' + unit : '–';
+    const boxes = Math.floor(n / perBox), rest = n % perBox;
+    $('r-box').textContent = n ? (boxes ? boxes + ' × ' + perBox + (rest ? ' + ' + rest : '') : 'moins d’un carton') : '–';
+    $('r-note').textContent = d === 5
+      ? 'Base fiche technique Sika : buse 5 mm → env. 15 m par cartouche de 300 ml (~20 ml/m).'
+      : 'Cordon de ' + fmt(d) + ' mm : ' + fmt(mlPerM) + ' ml/m (référence Sika : 5 mm ≈ 20 ml/m).';
+  }
+  calc();
+})();
+</script>
+</body>
+</html>

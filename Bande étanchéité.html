@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandes d'étanchéité – rouleaux et colle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{
+  --bg:#0c0d10; --panel:#16171b; --panel2:#1c1d22; --line:#2a2b31; --line2:#34353c;
+  --ink:#eeebe5; --muted:#9a978f; --dim:#6d6b66; --accent:#f0894a; --accent2:#ffb27d;
+  --ok:#5fc48a; --warn:#f2b84b; --bad:#ef6a6a;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.5 var(--sans);min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 15% -10%,rgba(240,137,74,.07),transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0015 0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bg);}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:40px 28px 80px}
+.back{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--accent)}
+h1{font:400 clamp(34px,5vw,52px)/1.05 var(--serif);margin:0 0 8px;letter-spacing:-.01em}
+h1 em{color:var(--accent);font-style:italic}
+.lead{color:var(--muted);margin:0 0 30px;max-width:720px}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.025),rgba(255,255,255,0)),var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h2{font:400 26px/1.1 var(--serif);margin:0 0 16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px;align-items:start}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fields .full{grid-column:1/-1}
+label{display:block;font:500 11px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+input,select{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font:15px var(--sans);outline:none;transition:border-color .15s}
+input:focus,select:focus{border-color:var(--accent)}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.unit{position:relative}.unit input{padding-right:44px}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--dim);font:12px var(--mono);pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);border-radius:10px;padding:10px 16px;font:600 14px var(--sans);cursor:pointer;transition:all .15s;text-decoration:none}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0f07}
+.btn.primary:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.big{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.big div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.big b{display:block;font:400 40px/1 var(--serif);color:var(--accent)}
+.big span{font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:0;margin:0}
+.kv dt,.kv dd{margin:0;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv dt{color:var(--muted)}
+.kv dd{text-align:right;font-family:var(--mono);font-size:14px}
+.kv .hl{color:var(--accent2)}
+.msg{font-size:13.5px;padding:10px 12px;border-radius:10px;margin:12px 0 0;background:rgba(242,184,75,.08);border:1px solid rgba(242,184,75,.25);color:var(--warn)}
+.msg.ok{background:rgba(95,196,138,.08);border-color:rgba(95,196,138,.25);color:var(--ok)}
+.note{color:var(--dim);font-size:13px}
+.settings{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.settings>div{min-width:150px;flex:1}
+section{margin-top:28px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;white-space:nowrap}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th{font:600 10.5px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--panel2);position:sticky;top:0;white-space:normal;min-width:70px;vertical-align:bottom}
+td{font-family:var(--mono);font-size:13px}
+th:nth-child(-n+3),td:nth-child(-n+3){text-align:left}
+td.t{font-family:var(--sans);font-size:13.5px;white-space:normal;min-width:110px}
+td.t:nth-child(3){min-width:200px}
+th.cmd,td.cmd{background:rgba(240,137,74,.06)}
+td.strong{color:var(--accent2);font-weight:600}
+tfoot td{font-weight:700;background:var(--panel2);border-bottom:0}
+tr:hover td{background:rgba(255,255,255,.02)}
+.empty{padding:36px;text-align:center;color:var(--dim)}
+details.add{margin-top:28px}
+details.add summary{cursor:pointer;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);list-style:none}
+details.add summary::-webkit-details-marker{display:none}
+details.add summary::before{content:"+ "}
+details.add[open] summary::before{content:"– "}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:10px;padding:3px;background:var(--bg)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:7px 12px;border-radius:7px;font:600 13px var(--sans);cursor:pointer}
+.seg button.on{background:var(--panel2);color:var(--ink)}
+footer{margin-top:50px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:18px}
+@media print{
+  body{background:#fff;color:#000}
+  .noprint,.back,details.add{display:none!important}
+  .card,.tablewrap{border-color:#bbb;background:#fff}
+  th{background:#eee;color:#000} td{color:#000} td.strong{color:#000}
+  th.cmd,td.cmd{background:#f6f6f6}
+  h1 em{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../">← Tous les outils</a>
+  <h1>Bandes <em>d'étanchéité</em></h1>
+  <p class="lead">Choisis la bande, sa largeur et la longueur de joint : rouleaux, cartons et colle sont calculés tout de suite. La longueur de joint, c'est la distance sur laquelle tu poses la bande (ex. tour d'une fenêtre 1,2 × 1,5 m = 5,4 m).</p>
+
+  <div class="settings card noprint">
+    <div><label for="sMarge">Marge de chute</label><div class="unit"><input id="sMarge" type="number" min="0" step="1"><span>%</span></div></div>
+    <div><label for="sRec">Recouvrement rouleaux</label><div class="unit"><input id="sRec" type="number" min="0" step="1"><span>cm</span></div></div>
+    <div><label for="sPct">% à commander</label><div class="unit"><input id="sPct" type="number" min="0" max="100" step="5"><span>%</span></div></div>
+    <div><label>Consommation colle</label><div class="seg" id="sConso" style="width:100%"><button data-v="Prudente" style="flex:1">Prudente</button><button data-v="Favorable" style="flex:1">Favorable</button></div></div>
+  </div>
+
+  <div class="grid2 noprint">
+    <div class="card">
+      <h2 id="formTitle">Nouvelle zone</h2>
+      <div class="fields">
+        <div class="full"><label for="fZone">Zone / désignation</label><input id="fZone" placeholder="ex. Fenêtres salon"></div>
+        <div class="full"><label for="fProd">Bande</label><select id="fProd"></select></div>
+        <div><label for="fW">Largeur</label><select id="fW"></select></div>
+        <div id="wCustomBox" hidden><label for="fWc">Largeur sur mesure</label><div class="unit"><input id="fWc" type="number" min="1" step="1" placeholder="ex. 120"><span>mm</span></div></div>
+        <div><label for="fJ">Longueur de joint</label><div class="unit"><input id="fJ" type="number" min="0" step="0.1" inputmode="decimal"><span>m</span></div></div>
+        <div id="colleBox"><label for="fC">Colle</label><select id="fC"></select></div>
+        <div><label for="fPct">% à commander (option)</label><div class="unit"><input id="fPct" type="number" min="0" max="100" step="5" placeholder="global"><span>%</span></div></div>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn primary" id="bAdd">Ajouter à la liste</button>
+        <button class="btn ghost" id="bCancel" hidden>Annuler</button>
+      </div>
+      <div id="fMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>Résultat</h2>
+      <div class="big">
+        <div><b id="rRol">–</b><span>Rouleaux</span></div>
+        <div><b id="rPor">–</b><span>Portions colle</span></div>
+        <div><b id="rCar">–</b><span>Cartons colle</span></div>
+      </div>
+      <dl class="kv" id="rKv"></dl>
+    </div>
+  </div>
+
+  <section>
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <p class="eyebrow" style="margin:0">Liste de commande</p>
+      <div class="row noprint">
+        <div class="seg" id="seg"><button data-g="0" class="on">Par zone</button><button data-g="1">Regroupé (bande + largeur)</button></div>
+        <button class="btn small" id="bCsv">Exporter pour Excel</button>
+        <button class="btn small" id="bPrint">Imprimer / PDF</button>
+        <button class="btn small ghost" id="bClear">Vider</button>
+      </div>
+    </div>
+    <div class="tablewrap"><table id="tbl"></table></div>
+    <p class="note">Rouleaux de 25 m, recouvrement déduit entre deux rouleaux. Colle = longueur nécessaire ÷ consommation par portion de 600 ml (« Prudente » = 7,5 m par portion, « Favorable » = 10 m ; 12 / 15 m pour les bandes SB). Bandes GYSO autocollantes pleine surface : aucune colle.</p>
+  </section>
+
+  <details class="add noprint">
+    <summary>Ajouter une bande qui manque</summary>
+    <div class="card" style="margin-top:14px">
+      <p class="note" style="margin-top:0">Une ligne par largeur de rouleau. Adhésif : <b>Non</b> = colle à appliquer ; <b>SB</b> = autoadhésive sur une face ; <b>Totale</b> = autocollante pleine surface, sans colle. Enregistré dans ce navigateur uniquement.</p>
+      <div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div><label>Fabricant</label><input id="cF"></div>
+        <div><label>Produit</label><input id="cP"></div>
+        <div><label>Largeur (mm)</label><input id="cW" type="number"></div>
+        <div><label>Longueur rouleau (m)</label><input id="cL" type="number" value="25"></div>
+        <div><label>Adhésif</label><select id="cA"><option>Non</option><option>SB</option><option>Totale</option></select></div>
+        <div><label>Rouleaux / carton (option)</label><input id="cR" type="number"></div>
+        <div><label>Remarque (option)</label><input id="cN"></div>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn" id="cAdd">Enregistrer la bande</button><span class="note" id="cMsg"></span></div>
+      <div id="cList" style="margin-top:12px"></div>
+    </div>
+  </details>
+
+  <footer>Données : fiches techniques Sika Schweiz AG (SikaMembran Universal et Outdoor plus 04-2023, SikaBond-444 Membrane Fix 04-2025) et GYSO (FentraLine Inside FSK 09.22, FentraLine FSK 04.22). Les fiches ne donnent pas de prix. Primer GYSO-Folibase PLUS sur supports très absorbants : non calculé.</footer>
+</div>
+
+<script>
+const D={"bandes":[["Sika","SikaMembran Universal",100,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",150,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",200,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",250,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",300,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",350,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Universal",1400,25,"Non",null,null,"EPDM 0.6 mm, sd 62 m, EN 13984 type A : intérieur et extérieur ; colle SikaBond-444 nécessaire ; délai de livraison sur demande"],["Sika","SikaMembran Outdoor plus",100,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Outdoor plus",150,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Outdoor plus",200,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Outdoor plus",250,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Outdoor plus",300,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire"],["Sika","SikaMembran Outdoor plus",1400,25,"Non",null,null,"EPDM 0.6 mm, sd 3 m, EN 13984 type B : extérieur uniquement ; colle SikaBond-444 nécessaire ; délai de livraison sur demande"],["GYSO","GYSO-FentraLine Inside FSK",75,25,"Totale",8,null,"Intérieur (côté chaud), pare-vapeur Sd 20 m, blanc. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180 mm. Fiche éd. 09.22"],["GYSO","GYSO-FentraLine Inside FSK",100,25,"Totale",6,null,"Intérieur (côté chaud), pare-vapeur Sd 20 m, blanc. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180 mm. Fiche éd. 09.22"],["GYSO","GYSO-FentraLine Inside FSK",150,25,"Totale",4,null,"Intérieur (côté chaud), pare-vapeur Sd 20 m, blanc. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180 mm. Fiche éd. 09.22"],["GYSO","GYSO-FentraLine Inside FSK",200,25,"Totale",2,null,"Intérieur (côté chaud), pare-vapeur Sd 20 m, blanc. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180 mm. Fiche éd. 09.22"],["GYSO","GYSO-FentraLine FSK",75,25,"Totale",8,null,"Extérieur, ouverte à la diffusion Sd 2 m, noire. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180, 20/280 mm. Fiche éd. 04.22"],["GYSO","GYSO-FentraLine FSK",100,25,"Totale",6,null,"Extérieur, ouverte à la diffusion Sd 2 m, noire. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180, 20/280 mm. Fiche éd. 04.22"],["GYSO","GYSO-FentraLine FSK",150,25,"Totale",4,null,"Extérieur, ouverte à la diffusion Sd 2 m, noire. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180, 20/280 mm. Fiche éd. 04.22"],["GYSO","GYSO-FentraLine FSK",200,25,"Totale",2,null,"Extérieur, ouverte à la diffusion Sd 2 m, noire. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180, 20/280 mm. Fiche éd. 04.22"],["GYSO","GYSO-FentraLine FSK",300,25,"Totale",1,null,"Extérieur, ouverte à la diffusion Sd 2 m, noire. Autocollante pleine surface : AUCUNE colle. Collage min. 20 mm. Perforation du liner 20/50, 20/80, 20/130, 20/180, 20/280 mm. Fiche éd. 04.22"]],"colles":[["Aucune (pas de colle)",null,null,null,null,null,null,null,null,null,null],["SikaBond-444 Membrane Fix",600,20,48,7.5,10,12,15,null,960,"Colle hybride (polymère modifié silane), portion 600 ml, noire. Palette = 48 cartons x 20 portions = 960 pièces. Épaisseur de cordon mini 1 mm ; largeur mini 40–50 mm sur support absorbant, 20–30 mm sur support non absorbant. Valeurs de consommation indicatives (fiche Sika, avril 2025)."]],"surmesure":[["Sika – SikaMembran Universal",25,"Non",null,null,"Largeur libre sur demande à Sika ; rouleaux de 25 m"],["Sika – SikaMembran Outdoor plus",25,"Non",null,null,"Largeur libre sur demande à Sika ; rouleaux de 25 m"]]};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let CUSTOM=store.get('ban.custom',[]),B=[],PRODS=[];
+const SM={};D.surmesure.forEach(s=>SM[s[0]]={Lr:s[1],adh:s[2],rpc:s[3]||0,rem:s[5]||''});
+const COLLES={};D.colles.forEach(c=>COLLES[c[0]]=c);
+const NOGLUE=D.colles[0][0];
+function rebuild(){B=D.bandes.concat(CUSTOM);PRODS=[...new Set(B.map(b=>b[0]+' – '+b[1]))]}
+rebuild();
+const S=Object.assign({marge:0,rec:5,pct:80,conso:'Prudente'},store.get('ban.settings',{}));
+let ROWS=store.get('ban.rows',[]),GROUP=false,EDIT=null;
+const save=()=>{store.set('ban.rows',ROWS);store.set('ban.settings',S)};
+const ceil6=x=>Math.ceil(Math.round(x*1e6)/1e6);
+const nf=(n,d=0)=>n===''||n==null||isNaN(n)?'–':Number(n).toLocaleString('fr-CH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>v===''?NaN:parseFloat(String(v).replace(',','.'));
+
+/* bande : {label, width, Lr, adh, rpc, rem, custom} */
+function band(label,width){
+  const b=B.find(x=>x[0]+' – '+x[1]===label&&x[2]===width);
+  if(b)return {label,width,Lr:b[3],adh:b[4],rpc:b[5]||0,rem:b[7]||'',custom:false};
+  if(SM[label]&&width>0)return {label,width,Lr:SM[label].Lr,adh:SM[label].adh,rpc:SM[label].rpc,rem:'Largeur sur mesure – '+SM[label].rem,custom:true};
+  return null;
+}
+function calc(b,colle,need,cmd){
+  const rec=S.rec/100,Lr=b.Lr,c=COLLES[colle],noGlue=b.adh==='Totale';
+  const rol=Math.max(1,ceil6((need-rec)/(Lr-rec)));
+  const conso=noGlue||!c||!c[1]?null:c[4+(b.adh==='SB'?2:0)+(S.conso==='Favorable'?1:0)];
+  const por=noGlue?0:conso?ceil6(need/conso):null;
+  const cart=por==null?null:por===0?0:Math.ceil(por/c[2]);
+  const pal=cart==null?null:cart===0?0:Math.ceil(cart/c[3]);
+  const rolC=cmd<=0?0:Math.max(1,ceil6((cmd-rec)/(Lr-rec)));
+  const cartC=noGlue?0:conso?(cmd<=0?0:Math.ceil(ceil6(cmd/conso)/c[2])):null;
+  return {need,rol,cartB:b.rpc>0?Math.ceil(rol/b.rpc):null,fourn:rol*Lr-(rol-1)*rec,surplus:rol*Lr-(rol-1)*rec-need,m2:need*b.width/1000,
+    conso,por,cart,pal,vol:por&&c?por*c[1]/1000:0,noGlue,
+    cmd,rest:need-cmd,rolC,rolR:rol-rolC,cartBC:b.rpc>0?Math.ceil(rolC/b.rpc):null,cartC,cartR:cart!=null&&cartC!=null?cart-cartC:null};
+}
+
+/* ---------- formulaire ---------- */
+function fillSel(sel,opts,keep){const cur=keep??sel.value;sel.innerHTML=opts.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join('');if(opts.some(o=>String(o[0])===String(cur)))sel.value=cur}
+function refreshProd(keep){fillSel($('fProd'),PRODS.map(p=>[p,p]),keep);refreshW()}
+function refreshW(keep){
+  const p=$('fProd').value,ws=B.filter(b=>b[0]+' – '+b[1]===p).map(b=>b[2]).sort((a,b)=>a-b);
+  const opts=ws.map(w=>[w,w+' mm']);if(SM[p])opts.push(['sm','Sur mesure…']);
+  fillSel($('fW'),opts,keep);onW();
+}
+function onW(){$('wCustomBox').hidden=$('fW').value!=='sm';preview()}
+fillSel($('fC'),D.colles.map(c=>[c[0],c[0]]),D.colles[1]?D.colles[1][0]:NOGLUE);
+$('fProd').onchange=()=>refreshW();$('fW').onchange=onW;$('fC').onchange=preview;
+['fJ','fWc','fPct'].forEach(i=>$(i).oninput=preview);
+function curBand(){const p=$('fProd').value,w=$('fW').value==='sm'?num($('fWc').value):+$('fW').value;return band(p,w)}
+
+function preview(){
+  const b=curBand(),J=num($('fJ').value),own=num($('fPct').value),pct=isNaN(own)?S.pct:own,kv=$('rKv');
+  ['rRol','rPor','rCar'].forEach(i=>$(i).textContent='–');
+  const sb=SM[$('fProd').value],tot=b?b.adh==='Totale':(B.find(x=>x[0]+' – '+x[1]===$('fProd').value)||[])[4]==='Totale';
+  $('colleBox').style.opacity=tot?.4:1;$('fC').disabled=tot;
+  if(!b){kv.innerHTML=$('fW').value==='sm'?'<dt>Entre une largeur sur mesure en mm.</dt><dd></dd>':'';return}
+  let h='';
+  if(J>0){
+    const need=J*(1+S.marge/100),r=calc(b,$('fC').value,need,need*pct/100);
+    $('rRol').textContent=nf(r.rol);$('rPor').textContent=r.noGlue?'0':nf(r.por);$('rCar').textContent=r.noGlue?'0':nf(r.cart);
+    h+=`<dt>Longueur nécessaire</dt><dd>${nf(need,2)} m</dd><dt>Longueur fournie</dt><dd>${nf(r.fourn,2)} m</dd><dt>Surplus</dt><dd>${nf(r.surplus,2)} m</dd>
+    ${r.cartB!=null?`<dt>Cartons de bande</dt><dd>${r.cartB} (${b.rpc} rouleaux/carton)</dd>`:''}<dt>Surface de bande</dt><dd>${nf(r.m2,2)} m²</dd>`;
+    h+=r.noGlue?`<dt>Colle</dt><dd>aucune (autocollante)</dd>`:r.conso?`<dt>Conso retenue</dt><dd>${nf(r.conso,1)} m / portion</dd><dt>Volume de colle</dt><dd>${nf(r.vol,1)} L</dd><dt>Palettes de colle</dt><dd>${r.pal}</dd>`:`<dt>Colle</dt><dd>non calculée</dd>`;
+    h+=`<dt class="hl">À commander (${nf(pct)} %)</dt><dd class="hl">${nf(r.cmd,1)} m · ${r.rolC} roul.${r.noGlue?'':r.cartC!=null?' · '+r.cartC+' carton(s) colle':''}</dd><dt>Rouleaux restants</dt><dd>${r.rolR}</dd>`;
+  }
+  h+=`<dt>Rouleau</dt><dd>${b.width} mm × ${nf(b.Lr)} m · ${nf(b.width/1000*b.Lr,2)} m²</dd><dt>Adhésif</dt><dd>${esc(b.adh)}</dd>`;
+  if(b.rem)h+=`<dt style="grid-column:1/-1;border:0;color:var(--muted);padding-bottom:0;font-size:13px">${esc(b.rem)}</dt>`;
+  kv.innerHTML=h;
+}
+
+$('bAdd').onclick=()=>{
+  const b=curBand(),J=num($('fJ').value),own=num($('fPct').value),msg=t=>{$('fMsg').innerHTML=`<p class="msg">${t}</p>`};
+  if(!b)return msg('Choisis une bande et une largeur (ou une largeur sur mesure en mm).');
+  if(!(J>0))return msg('Entre la longueur de joint en mètres.');
+  const row={id:EDIT??Date.now(),zone:$('fZone').value.trim(),prod:b.label,w:b.width,J,colle:b.adh==='Totale'?NOGLUE:$('fC').value,pct:isNaN(own)?null:own};
+  if(EDIT!=null)ROWS=ROWS.map(r=>r.id===EDIT?row:r);else ROWS.push(row);
+  stopEdit();save();render();$('fMsg').innerHTML=`<p class="msg ok">✔ « ${esc(row.zone||row.prod)} » ajouté à la liste.</p>`;
+  ['fZone','fJ','fPct'].forEach(i=>$(i).value='');preview();
+};
+function stopEdit(){EDIT=null;$('bAdd').textContent='Ajouter à la liste';$('formTitle').textContent='Nouvelle zone';$('bCancel').hidden=true}
+$('bCancel').onclick=()=>{stopEdit();$('fMsg').innerHTML=''};
+function edit(id){
+  const r=ROWS.find(x=>x.id===id);if(!r)return;EDIT=id;
+  refreshProd(r.prod);const cat=B.some(b=>b[0]+' – '+b[1]===r.prod&&b[2]===r.w);
+  refreshW(cat?r.w:'sm');if(!cat)$('fWc').value=r.w;onW();
+  $('fZone').value=r.zone;$('fJ').value=r.J;$('fPct').value=r.pct??'';if(r.colle!==NOGLUE)$('fC').value=r.colle;
+  $('bAdd').textContent='Mettre à jour';$('formTitle').textContent='Modifier la zone';$('bCancel').hidden=false;preview();
+  window.scrollTo({top:$('formTitle').getBoundingClientRect().top+scrollY-30,behavior:'smooth'});
+}
+
+/* ---------- liste ---------- */
+function lines(){
+  const out=ROWS.map((r,i)=>{const b=band(r.prod,r.w),need=r.J*(1+S.marge/100),pct=r.pct??S.pct;
+    return {i:i+1,id:r.id,zone:r.zone,prod:r.prod,w:r.w,J:r.J,colle:r.colle,b,c:b?calc(b,r.colle,need,need*pct/100):null}});
+  if(!GROUP)return out;
+  const g={};
+  out.forEach(o=>{if(!o.b)return;const k=o.prod+'|'+o.w+'|'+o.colle;const x=g[k]=g[k]||{zones:[],prod:o.prod,w:o.w,colle:o.colle,b:o.b,J:0,need:0,cmd:0};
+    x.zones.push(o.zone||'#'+o.i);x.J+=o.J;x.need+=o.c.need;x.cmd+=o.c.cmd});
+  return Object.values(g).map((x,i)=>({i:i+1,zone:x.zones.join(', '),prod:x.prod,w:x.w,J:x.J,colle:x.colle,b:x.b,c:calc(x.b,x.colle,x.need,x.cmd)}));
+}
+const g=(o,k,d=0)=>o.c?(o.c[k]==null?'–':nf(o.c[k],d)):'';
+const COLS=[['N°',o=>o.i],['Zone',o=>esc(o.zone||'—'),'t'],['Bande',o=>esc(o.prod)+(o.b&&o.b.custom?' <span style="color:var(--accent)">(sur mesure)</span>':''),'t'],['Largeur mm',o=>o.w],['Joint m',o=>nf(o.J,2)],
+ ['Long. nécess. m',o=>g(o,'need',2)],['Rouleaux',o=>o.c?nf(o.c.rol):'⚠','strong'],['Cartons bande',o=>g(o,'cartB')],['Fournie m',o=>g(o,'fourn',2)],
+ ['Portions colle',o=>g(o,'por')],['Cartons colle',o=>g(o,'cart'),'strong'],['Palettes colle',o=>g(o,'pal')],
+ ['Long. à cmd m',o=>g(o,'cmd',2),'cmd'],['Rouleaux à cmd',o=>g(o,'rolC'),'cmd strong'],['Rouleaux restants',o=>g(o,'rolR'),'cmd'],['Cartons colle à cmd',o=>g(o,'cartC'),'cmd strong'],['Cartons colle restants',o=>g(o,'cartR'),'cmd']];
+const SUMK=[null,null,null,null,'J','need','rol','cartB','fourn','por','cart','pal','cmd','rolC','rolR','cartC','cartR'];
+function render(){
+  $('sMarge').value=S.marge;$('sRec').value=S.rec;$('sPct').value=S.pct;
+  [...$('sConso').children].forEach(b=>b.classList.toggle('on',b.dataset.v===S.conso));
+  const L=lines(),t=$('tbl');
+  if(!L.length){t.innerHTML=`<tr><td class="empty" colspan="18">La liste est vide : remplis une zone ci-dessus puis clique sur « Ajouter à la liste ».</td></tr>`;return}
+  const tot=k=>k==='J'?L.reduce((a,o)=>a+o.J,0):L.reduce((a,o)=>a+(o.c&&typeof o.c[k]==='number'?o.c[k]:0),0);
+  t.innerHTML=`<thead><tr>${COLS.map(c=>`<th class="${c[2]?.includes('cmd')?'cmd':''}">${c[0]}</th>`).join('')}${GROUP?'':'<th class="noprint"></th>'}</tr></thead>
+  <tbody>${L.map(o=>`<tr>${COLS.map(c=>`<td class="${c[2]||''}">${c[1](o)}</td>`).join('')}${GROUP?'':`<td class="noprint"><button class="btn small ghost" data-e="${o.id}">Modifier</button> <button class="btn small ghost" data-d="${o.id}">✕</button></td>`}</tr>`).join('')}</tbody>
+  <tfoot><tr>${SUMK.map((k,i)=>`<td class="${COLS[i][2]?.includes('cmd')?'cmd':''} ${i===1?'t':''}">${i===1?'TOTAL':k?nf(tot(k),['J','need','fourn','cmd'].includes(k)?2:0):''}</td>`).join('')}${GROUP?'':'<td class="noprint"></td>'}</tr></tfoot>`;
+}
+$('tbl').onclick=e=>{const d=e.target.closest('[data-d]'),ed=e.target.closest('[data-e]');
+  if(d){ROWS=ROWS.filter(r=>r.id!==+d.dataset.d);if(EDIT===+d.dataset.d)stopEdit();save();render()}
+  if(ed)edit(+ed.dataset.e)};
+$('seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;GROUP=b.dataset.g==='1';[...$('seg').children].forEach(x=>x.classList.toggle('on',x===b));render()};
+$('sConso').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.conso=b.dataset.v;save();render();preview()};
+[['sMarge','marge'],['sRec','rec'],['sPct','pct']].forEach(([id,k])=>$(id).oninput=e=>{const v=num(e.target.value);if(v>=0){S[k]=v;save();render();preview()}});
+$('bClear').onclick=()=>{if(ROWS.length&&confirm('Vider toute la liste ?')){ROWS=[];stopEdit();save();render()}};
+$('bPrint').onclick=()=>window.print();
+$('bCsv').onclick=()=>{
+  const L=lines(),d=v=>typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):'"'+String(v??'').replace(/"/g,'""')+'"';
+  const H=['N°','Zone','Bande','Largeur (mm)','Colle','Joint (m)','Longueur nécessaire (m)','Rouleaux','Cartons de bande','Longueur fournie (m)','Portions colle','Cartons colle','Palettes colle','Longueur à commander (m)','Rouleaux à commander','Rouleaux restants','Cartons colle à commander','Cartons colle restants'];
+  const rows=L.map(o=>[o.i,o.zone,o.prod,o.w,o.c&&o.c.noGlue?'aucune':o.colle,o.J,...(o.c?['need','rol','cartB','fourn','por','cart','pal','cmd','rolC','rolR','cartC','cartR'].map(k=>o.c[k]??''):[])]);
+  const csv='﻿'+[H,...rows].map(r=>r.map(d).join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='commande-bandes'+(GROUP?'-regroupee':'')+'.csv';document.body.appendChild(a);a.click();a.remove();
+};
+
+/* ---------- bandes ajoutées ---------- */
+function renderCustom(){
+  $('cList').innerHTML=CUSTOM.length?'<p class="note">Bandes ajoutées dans ce navigateur :</p>'+CUSTOM.map((b,i)=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:8px 0"><span>${esc(b[0])} – ${esc(b[1])} · ${b[2]} mm · ${b[3]} m · adhésif ${esc(b[4])}</span><button class="btn small ghost" data-c="${i}">Supprimer</button></div>`).join(''):'';
+}
+$('cList').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;CUSTOM.splice(+b.dataset.c,1);store.set('ban.custom',CUSTOM);rebuild();renderCustom();refreshProd();render()};
+$('cAdd').onclick=()=>{
+  const v=id=>$(id).value.trim(),n=id=>num($(id).value);
+  const b=[v('cF'),v('cP'),n('cW'),n('cL'),$('cA').value,isNaN(n('cR'))?null:n('cR'),null,v('cN')];
+  if(!b[0]||!b[1]||!(b[2]>0)||!(b[3]>0)){$('cMsg').textContent='⚠ Fabricant, produit, largeur et longueur de rouleau sont obligatoires.';return}
+  if(B.some(x=>x[0]===b[0]&&x[1]===b[1]&&x[2]===b[2])){$('cMsg').textContent='⚠ Cette bande existe déjà dans cette largeur.';return}
+  CUSTOM.push(b);store.set('ban.custom',CUSTOM);rebuild();renderCustom();refreshProd($('fProd').value);$('cMsg').textContent='✔ Bande ajoutée.';['cW','cN'].forEach(i=>$(i).value='');
+};
+
+refreshProd();render();renderCustom();
+</script>
+</body>
+</html>
